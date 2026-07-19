@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Eliminar {{ supplier.name }} | PVS Comparador
+{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div class="container">
+            <p class="eyebrow">
+                Eliminación de proveedor
+            </p>
+
+            <h1>
+                Eliminar {{ supplier.name }}
+            </h1>
+
+            <p>
+                Esta operación es permanente y no puede deshacerse.
+            </p>
+        </div>
+    </section>
+
+    <section class="management-section">
+        <div class="container form-page-container">
+            <article class="management-form deletion-card">
+                <h2>
+                    Confirmación requerida
+                </h2>
+
+                {% if offer_count > 0 %}
+                    <div class="deletion-alert">
+                        <strong>
+                            Este proveedor tiene
+                            {{ offer_count }}
+                            oferta(s) asociada(s).
+                        </strong>
+
+                        <p>
+                            Al eliminar el proveedor también se eliminarán
+                            permanentemente todas esas ofertas y sus precios.
+                        </p>
+                    </div>
+                {% else %}
+                    <div class="deletion-alert deletion-alert-neutral">
+                        <strong>
+                            Este proveedor no tiene ofertas asociadas.
+                        </strong>
+
+                        <p>
+                            Aun así, la eliminación del proveedor será permanente.
+                        </p>
+                    </div>
+                {% endif %}
+
+                <div class="deletion-summary">
+                    <h3>
+                        Se eliminará:
+                    </h3>
+
+                    <ul>
+                        <li>
+                            El proveedor
+                            <strong>{{ supplier.name }}</strong>.
+                        </li>
+
+                        <li>
+                            {{ offer_count }} oferta(s) asociada(s).
+                        </li>
+                    </ul>
+
+                    <p>
+                        Los productos relacionados no serán eliminados.
+                    </p>
+                </div>
+
+                {% if confirmation_errors %}
+                    <div class="form-message form-message-error">
+                        {% for error in confirmation_errors %}
+                            <p>
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="confirmation_name">
+                            Para confirmar, escribí exactamente:
+                            <strong>{{ supplier.name }}</strong>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="confirmation_name"
+                            name="confirmation_name"
+                            class="form-control"
+                            value="{{ confirmation_name }}"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+
+                    <label class="checkbox-field deletion-checkbox">
+                        <input
+                            type="checkbox"
+                            name="confirm_delete"
+                            required
+                        >
+
+                        <span>
+                            Comprendo que esta acción eliminará el proveedor
+                            y sus {{ offer_count }} oferta(s) asociada(s).
+                        </span>
+                    </label>
+
+                    <div class="form-actions">
+                        <button
+                            type="submit"
+                            class="button button-danger"
+                        >
+                            Eliminar definitivamente
+                        </button>
+
+                        <a
+                            class="button button-outline"
+                            href="{% url 'catalog:supplier_detail' supplier.pk %}"
+                        >
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+            </article>
+        </div>
+    </section>
+{% endblock %}

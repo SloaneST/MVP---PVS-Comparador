@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Comercio no configurado | PVS Comparador
+{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div class="container">
+            <p class="eyebrow">
+                Configuración pendiente
+            </p>
+
+            <h1>
+                No tenés un comercio asociado
+            </h1>
+
+            <p>
+                Tu cuenta existe, pero todavía no tiene un comercio
+                configurado dentro de PVS Comparador.
+            </p>
+        </div>
+    </section>
+
+    <section class="comparison-section">
+        <div class="container">
+            <div class="empty-state">
+                <h2>
+                    Se requiere configurar el comercio
+                </h2>
+
+                <p>
+                    Un administrador debe asociar esta cuenta con un
+                    comercio antes de que puedas registrar productos,
+                    proveedores y ofertas.
+                </p>
+
+                {% if user.is_staff %}
+                    <a
+                        class="button button-primary"
+                        href="{% url 'admin:index' %}"
+                    >
+                        Abrir administración
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

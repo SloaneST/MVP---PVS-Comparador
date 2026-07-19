@@ -1,0 +1,1135 @@
+/* ==================================================
+   1. VARIABLES GLOBALES
+   Colores, medidas y valores reutilizados en el sitio.
+   ================================================== */
+
+:root {
+    --background: #f4f6f8;
+    --surface: #ffffff;
+    --surface-dark: #17212b;
+    --text-primary: #17212b;
+    --text-secondary: #5f6b76;
+    --border: #dfe4e8;
+    --accent: #147a5b;
+    --accent-dark: #0f6047;
+    --max-width: 1120px;
+}
+
+
+/* ==================================================
+   2. RESETEO Y ELEMENTOS BASE
+   Configuración general aplicada a toda la página.
+   ================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--background);
+    color: var(--text-primary);
+    font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(calc(100% - 40px), var(--max-width));
+    margin: 0 auto;
+}
+
+
+/* ==================================================
+   3. ENCABEZADO Y NAVEGACIÓN
+   Barra superior, marca, enlaces y sesión del usuario.
+   ================================================== */
+
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.navigation {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    font-size: 1.15rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+}
+
+.navigation-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navigation-links a {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.navigation-links a:hover {
+    color: var(--accent);
+}
+
+.current-user {
+    padding-left: 18px;
+    border-left: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.navigation-button {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.navigation-button:hover {
+    color: var(--accent);
+}
+
+
+/* ==================================================
+   4. BOTONES GENERALES
+   Botones principales, secundarios y de eliminación.
+   ================================================== */
+
+.button {
+    min-height: 46px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 700;
+    transition:
+        background-color 150ms ease,
+        transform 150ms ease;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+}
+
+.button-primary {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.button-primary:hover {
+    background: var(--accent-dark);
+}
+
+.button-secondary {
+    margin-left: 10px;
+    background: transparent;
+    border: 1px solid #71808d;
+    color: #ffffff;
+}
+
+.button-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.button-danger {
+    background: #a51d2d;
+    border: 1px solid #a51d2d;
+    color: #ffffff;
+}
+
+.button-danger:hover {
+    background: #861621;
+    border-color: #861621;
+}
+
+
+/* ==================================================
+   5. BOTONES DE ACCIONES EN TABLAS
+   Controles Editar, Activar/Desactivar y Eliminar.
+   ================================================== */
+
+.action-control {
+    min-height: 34px;
+    padding: 6px 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.action-control-edit {
+    background: var(--surface);
+    color: var(--accent);
+}
+
+.action-control-edit:hover {
+    background: #edf7f3;
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+.action-control-status {
+    background: #f4f6f8;
+    color: var(--text-primary);
+}
+
+.action-control-status:hover {
+    background: #e5e9ec;
+    text-decoration: none;
+}
+
+.action-control-danger {
+    background: #fff5f5;
+    border-color: #e8b8bd;
+    color: #a51d2d;
+}
+
+.action-control-danger:hover {
+    background: #fde8ea;
+    border-color: #c96873;
+    color: #861621;
+    text-decoration: none;
+}
+
+.action-control-disabled {
+    background: #f0f2f3;
+    border-color: #d8dde0;
+    color: #9aa2a8;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+
+/* ==================================================
+   6. PÁGINA DE INICIO
+   Hero principal, tarjetas de resumen y proceso.
+   ================================================== */
+
+.hero {
+    padding: 96px 0;
+    background: var(--surface-dark);
+    color: #ffffff;
+}
+
+.hero h1 {
+    max-width: 800px;
+    margin: 12px 0 20px;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+}
+
+.eyebrow {
+    margin: 0;
+    color: #42c69a;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero-description {
+    max-width: 720px;
+    margin: 0;
+    color: #c8d0d7;
+    font-size: 1.1rem;
+}
+
+.hero-actions {
+    margin-top: 32px;
+}
+
+.business-indicator {
+    width: fit-content;
+    margin: 24px 0 0;
+    padding: 9px 13px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: #ffffff;
+}
+
+.summary-section,
+.process-section {
+    padding: 72px 0;
+}
+
+.process-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    margin: 8px 0 0;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    letter-spacing: -0.035em;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.summary-card {
+    min-height: 150px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.summary-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.summary-label {
+    color: var(--text-secondary);
+    font-weight: 650;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.process-card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.process-card h3 {
+    margin: 20px 0 8px;
+}
+
+.process-card p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.step-number {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+
+/* ==================================================
+   7. ENCABEZADOS DE PÁGINAS INTERNAS
+   Cabecera oscura usada en comparación y gestión.
+   ================================================== */
+
+.page-header {
+    padding: 64px 0 40px;
+    background: var(--surface-dark);
+    color: #ffffff;
+}
+
+.page-header h1 {
+    margin: 10px 0 12px;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    letter-spacing: -0.04em;
+}
+
+.page-header p:last-child {
+    max-width: 700px;
+    margin-bottom: 0;
+    color: #c8d0d7;
+}
+
+
+/* ==================================================
+   8. FORMULARIOS GENERALES
+   Campos, etiquetas, errores y mensajes.
+   ================================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 700;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #bac3ca;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    outline: 3px solid rgba(20, 122, 91, 0.14);
+}
+
+.field-error {
+    margin: 0;
+    color: #a51d2d;
+    font-size: 0.9rem;
+}
+
+.form-message {
+    margin-bottom: 22px;
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.form-message-error {
+    background: #fff0f1;
+    border: 1px solid #e9b6bc;
+    color: #8c1725;
+}
+
+
+/* ==================================================
+   9. AUTENTICACIÓN
+   Pantalla y formulario de inicio de sesión.
+   ================================================== */
+
+.auth-section {
+    min-height: calc(100vh - 144px);
+    padding: 72px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-card {
+    padding: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.auth-card h1 {
+    margin: 8px 0;
+    font-size: 2.1rem;
+    letter-spacing: -0.04em;
+}
+
+.auth-description {
+    margin: 0 0 28px;
+    color: var(--text-secondary);
+}
+
+.auth-form {
+    display: grid;
+    gap: 20px;
+}
+
+.auth-submit {
+    width: 100%;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+
+/* ==================================================
+   10. COMPARADOR DE PRECIOS
+   Formulario, resultado destacado y ofertas excluidas.
+   ================================================== */
+
+.comparison-section {
+    padding: 56px 0 80px;
+}
+
+.comparison-form {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 180px auto;
+    align-items: end;
+    gap: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.comparison-heading {
+    margin: 52px 0 24px;
+}
+
+.comparison-heading h2 {
+    margin: 8px 0;
+    font-size: 2rem;
+    letter-spacing: -0.03em;
+}
+
+.best-result {
+    padding: 28px;
+    background: #e7f6f0;
+    border: 1px solid #aadbc9;
+    border-radius: 14px;
+}
+
+.result-badge,
+.table-badge {
+    padding: 5px 10px;
+    display: inline-flex;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.best-result-item {
+    margin-top: 18px;
+}
+
+.best-result-item h3 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.best-result-price {
+    margin: 6px 0;
+    font-size: 2.3rem;
+    font-weight: 850;
+    letter-spacing: -0.04em;
+}
+
+.table-badge {
+    margin-left: 6px;
+    padding: 3px 7px;
+    font-size: 0.65rem;
+}
+
+.empty-state {
+    margin-top: 24px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.excluded-section {
+    margin-top: 48px;
+}
+
+.excluded-list {
+    display: grid;
+    gap: 12px;
+}
+
+.excluded-card {
+    padding: 18px;
+    background: #fff8e8;
+    border: 1px solid #ead59a;
+    border-radius: 10px;
+}
+
+.excluded-card h3,
+.excluded-card p {
+    margin: 0;
+}
+
+.excluded-card p {
+    margin-top: 6px;
+    color: var(--text-secondary);
+}
+
+
+/* ==================================================
+   11. CONTENEDORES Y TABLAS GENERALES
+   Estructura compartida por las diferentes tablas.
+   ================================================== */
+
+.table-container {
+    margin-top: 24px;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.comparison-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.comparison-table th {
+    background: #edf1f3;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.comparison-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.comparison-table .best-row {
+    background: #f0faf6;
+}
+
+/* Tablas de gestión: productos, proveedores y ofertas */
+
+.management-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+}
+
+.management-table th {
+    padding: 10px 16px;
+    vertical-align: middle;
+}
+
+.management-table tbody td {
+    padding: 8px 16px;
+    vertical-align: middle;
+    background: var(--surface);
+    border-top: 1px solid #e5e9ec;
+    border-bottom: 1px solid #e5e9ec;
+}
+
+.management-table tbody td:first-child {
+    border-left: 1px solid #e5e9ec;
+    border-radius: 7px 0 0 7px;
+}
+
+.management-table tbody td:last-child {
+    border-right: 1px solid #e5e9ec;
+    border-radius: 0 7px 7px 0;
+}
+
+
+/* ==================================================
+   12. TABLA DE PRODUCTOS
+   Alineación y metadatos del catálogo de productos.
+   ================================================== */
+
+.product-table {
+    min-width: 1050px;
+}
+
+.product-name {
+    display: block;
+}
+
+.product-meta {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+}
+
+.product-table th:not(:first-child),
+.product-table td:not(:first-child) {
+    text-align: center;
+}
+
+.product-table .table-actions {
+    justify-content: center;
+}
+
+
+/* ==================================================
+   13. TABLA DE OFERTAS
+   Alineación de precios, disponibilidad y acciones.
+   ================================================== */
+
+.offer-table {
+    min-width: 1120px;
+}
+
+.offer-table th:nth-child(n + 3),
+.offer-table td:nth-child(n + 3) {
+    text-align: center;
+}
+
+.offer-table .table-actions {
+    justify-content: center;
+}
+
+.secondary-status {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+
+/* ==================================================
+   14. TABLA DE PROVEEDORES
+   Distribución de columnas, filas y botones de acción.
+   ================================================== */
+
+.supplier-table {
+    width: 100%;
+    min-width: 1050px;
+    table-layout: fixed;
+}
+
+.supplier-column-name {
+    width: 18%;
+}
+
+.supplier-column-cost {
+    width: 9%;
+}
+
+.supplier-column-shipping {
+    width: 11%;
+}
+
+.supplier-column-minimum {
+    width: 11%;
+}
+
+.supplier-column-free {
+    width: 14%;
+}
+
+.supplier-column-status {
+    width: 9%;
+}
+
+.supplier-column-actions {
+    width: 28%;
+}
+
+.supplier-table th:not(:first-child),
+.supplier-table td:not(:first-child) {
+    text-align: center;
+}
+
+.supplier-table .table-actions {
+    justify-content: center;
+}
+
+.supplier-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.supplier-actions > * {
+    flex: 0 0 auto;
+}
+
+.supplier-actions .inline-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.supplier-table .supplier-actions .action-control {
+    min-height: 30px;
+    padding: 4px 8px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.78rem;
+}
+
+
+/* ==================================================
+   15. ELIMINACIÓN DE REGISTROS
+   Pantalla de confirmación y advertencias.
+   ================================================== */
+
+.deletion-card h2 {
+    margin-top: 0;
+}
+
+.deletion-warning {
+    color: #a51d2d;
+    font-weight: 700;
+}
+
+.deletion-alert {
+    margin: 22px 0;
+    padding: 18px;
+    background: #fff0f1;
+    border: 1px solid #e9b6bc;
+    border-radius: 10px;
+    color: #8c1725;
+}
+
+.deletion-alert strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.deletion-alert p {
+    margin: 0;
+}
+
+.deletion-alert-neutral {
+    background: #fff8e8;
+    border-color: #ead59a;
+    color: #765a12;
+}
+
+.deletion-summary {
+    margin-bottom: 26px;
+    padding: 20px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.deletion-summary h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+}
+
+.deletion-summary ul {
+    margin: 0 0 12px;
+    padding-left: 20px;
+}
+
+.deletion-summary p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.deletion-checkbox {
+    margin-top: 22px;
+    align-items: flex-start;
+}
+
+.deletion-checkbox input {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+}
+
+
+/* ==================================================
+   16. PIE DE PÁGINA
+   ================================================== */
+
+.site-footer {
+    padding: 28px 0;
+    background: var(--surface-dark);
+    color: #aeb8c1;
+    text-align: center;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* ==================================================
+   FICHA INDIVIDUAL DEL PROVEEDOR
+   Datos de contacto, condiciones y ofertas.
+   ================================================== */
+
+.supplier-name-link {
+    display: block;
+    color: var(--text-primary);
+    font-weight: 750;
+}
+
+.supplier-name-link:hover {
+    color: var(--accent);
+}
+
+.supplier-detail-link {
+    display: inline-block;
+    margin-top: 3px;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.supplier-detail-link:hover {
+    text-decoration: underline;
+}
+
+.page-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-header-actions .button-secondary {
+    margin-left: 0;
+}
+
+.supplier-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.detail-card {
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.detail-card h2 {
+    margin: 0 0 20px;
+    font-size: 1.35rem;
+}
+
+.detail-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.detail-list {
+    margin: 0;
+}
+
+.detail-item {
+    padding: 12px 0;
+    display: grid;
+    grid-template-columns: minmax(130px, 0.8fr) minmax(0, 1.2fr);
+    gap: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.detail-item:first-child {
+    padding-top: 0;
+}
+
+.detail-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.detail-item dt {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.detail-item dd {
+    margin: 0;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.detail-item dd a {
+    color: var(--accent);
+}
+
+.detail-item dd a:hover {
+    text-decoration: underline;
+}
+
+.supplier-notes-card {
+    margin-top: 20px;
+}
+
+.supplier-notes-card p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.supplier-offers-section {
+    margin-top: 48px;
+}
+
+.section-title-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.section-title-row h2 {
+    margin: 8px 0 4px;
+    font-size: 2rem;
+    letter-spacing: -0.03em;
+}
+
+.section-title-row p:last-child {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+.supplier-offers-table {
+    min-width: 950px;
+}
+
+.supplier-offers-table th:not(:first-child),
+.supplier-offers-table td:not(:first-child) {
+    text-align: center;
+}
+
+.form-section-heading {
+    margin-top: 34px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+}
+
+.form-section-heading h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.form-section-heading p {
+    margin: 6px 0 0;
+    color: var(--text-secondary);
+}
+
+
+
+/* ==================================================
+   17. DISEÑO ADAPTABLE
+   Ajustes para tabletas y pantallas pequeñas.
+   ================================================== */
+
+@media (max-width: 800px) {
+    .navigation-links {
+        flex-wrap: wrap;
+    }
+
+    .current-user {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .summary-grid,
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 72px 0;
+    }
+
+    .comparison-form {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+
+    .supplier-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header-actions,
+    .section-title-row {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 560px) {
+    .navigation {
+        padding: 16px 0;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .navigation-links {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .summary-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 56px 0;
+    }
+
+    .button-secondary {
+        margin-top: 10px;
+        margin-left: 0;
+    }
+
+    .hero-actions .button {
+        width: 100%;
+    }
+
+    .auth-section {
+        padding: 40px 16px;
+    }
+
+    .auth-card {
+        padding: 26px 20px;
+    }
+}
+

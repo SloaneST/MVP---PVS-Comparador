@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ page_title }} | PVS Comparador
+{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div class="container">
+            <p class="eyebrow">
+                Precios
+            </p>
+
+            <h1>
+                {{ page_title }}
+            </h1>
+
+            <p>
+                Relacioná un producto con un proveedor e indicá
+                su precio y condiciones de compra.
+            </p>
+        </div>
+    </section>
+
+    <section class="management-section">
+        <div class="container form-page-container">
+            <form
+                method="post"
+                class="management-form"
+                novalidate
+            >
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-message form-message-error">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="{{ form.product.id_for_label }}">
+                            Producto
+                        </label>
+
+                        {{ form.product }}
+
+                        {% for error in form.product.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.supplier.id_for_label }}">
+                            Proveedor
+                        </label>
+
+                        {{ form.supplier }}
+
+                        {% for error in form.supplier.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.unit_price.id_for_label }}">
+                            Precio unitario
+                        </label>
+
+                        {{ form.unit_price }}
+
+                        <p class="field-help">
+                            Precio de una unidad individual del producto.
+                        </p>
+
+                        {% for error in form.unit_price.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.minimum_quantity.id_for_label }}">
+                            Cantidad mínima
+                        </label>
+
+                        {{ form.minimum_quantity }}
+
+                        <p class="field-help">
+                            Cantidad mínima de unidades exigida para esta oferta.
+                        </p>
+
+                        {% for error in form.minimum_quantity.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <label class="checkbox-field">
+                    {{ form.available }}
+
+                    <span>
+                        Oferta disponible
+                    </span>
+                </label>
+
+                {% for error in form.available.errors %}
+                    <p class="field-error">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+
+                <div class="form-actions">
+                    <button
+                        type="submit"
+                        class="button button-primary"
+                    >
+                        {{ submit_label }}
+                    </button>
+
+                    <a
+                        class="button button-outline"
+                        href="{% url 'catalog:offer_list' %}"
+                    >
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}

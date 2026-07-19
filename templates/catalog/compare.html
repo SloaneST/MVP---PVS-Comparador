@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Comparar proveedores | PVS Comparador
+{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div class="container">
+            <p class="eyebrow">
+                Comparador
+            </p>
+
+            <h1>
+                Comparar ofertas de un producto
+            </h1>
+
+            <p>
+                Seleccioná un producto e indicá cuántas unidades
+                necesitás comprar.
+            </p>
+        </div>
+    </section>
+
+    <section class="comparison-section">
+        <div class="container">
+            <form
+                method="get"
+                class="comparison-form"
+            >
+                <div class="form-group">
+                    <label for="{{ form.product.id_for_label }}">
+                        {{ form.product.label }}
+                    </label>
+
+                    {{ form.product }}
+
+                    {% for error in form.product.errors %}
+                        <p class="field-error">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.quantity.id_for_label }}">
+                        {{ form.quantity.label }}
+                    </label>
+
+                    {{ form.quantity }}
+
+                    {% for error in form.quantity.errors %}
+                        <p class="field-error">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+
+                <button
+                    type="submit"
+                    class="button button-primary"
+                >
+                    Comparar precios
+                </button>
+            </form>
+
+            {% if comparison %}
+                <div class="comparison-heading">
+                    <p class="eyebrow">
+                        Resultado
+                    </p>
+
+                    <h2>
+                        {{ selected_product }}
+                    </h2>
+
+                    <p>
+                        Cantidad solicitada:
+                        <strong>{{ quantity }}</strong>
+                    </p>
+                </div>
+
+                {% if comparison.eligible %}
+                    <div class="best-result">
+                        {% if comparison.best_count > 1 %}
+                            <span class="result-badge">
+                                Empate en la mejor opción
+                            </span>
+                        {% else %}
+                            <span class="result-badge">
+                                Mejor opción
+                            </span>
+                        {% endif %}
+
+                        {% for result in comparison.eligible %}
+                            {% if result.is_best %}
+                                <div class="best-result-item">
+                                    <h3>
+                                        {{ result.supplier.name }}
+                                    </h3>
+
+                                    <p class="best-result-price">
+                                        ${{ result.total_cost|floatformat:2 }}
+                                    </p>
+
+                                    <p>
+                                        Costo efectivo por unidad:
+                                        <strong>
+                                            ${{ result.effective_unit_cost|floatformat:2 }}
+                                        </strong>
+                                    </p>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <div class="table-container">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Proveedor</th>
+                                    <th>Precio unitario</th>
+                                    <th>Subtotal</th>
+                                    <th>Peso total</th>
+                                    <th>Envío</th>
+                                    <th>Total</th>
+                                    <th>Costo por unidad</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for result in comparison.eligible %}
+                                    <tr
+                                        {% if result.is_best %}
+                                            class="best-row"
+                                        {% endif %}
+                                    >
+                                        <td>
+                                            <strong>
+                                                {{ result.supplier.name }}
+                                            </strong>
+
+                                            {% if result.is_best %}
+                                                <span class="table-badge">
+                                                    Mejor precio
+                                                </span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            ${{ result.unit_price|floatformat:2 }}
+                                        </td>
+
+                                        <td>
+                                            ${{ result.product_subtotal|floatformat:2 }}
+                                        </td>
+
+                                        <td>
+                                            {{ result.total_weight|floatformat:3 }} kg
+                                        </td>
+
+                                        <td>
+                                            {% if result.has_free_shipping %}
+                                                Gratis
+                                            {% else %}
+                                                ${{ result.shipping_cost|floatformat:2 }}
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            <strong>
+                                                ${{ result.total_cost|floatformat:2 }}
+                                            </strong>
+                                        </td>
+
+                                        <td>
+                                            ${{ result.effective_unit_cost|floatformat:2 }}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <h3>
+                            No hay ofertas válidas
+                        </h3>
+
+                        <p>
+                            Ninguna oferta disponible cumple las condiciones
+                            para la cantidad solicitada.
+                        </p>
+                    </div>
+                {% endif %}
+
+                {% if comparison.excluded %}
+                    <section class="excluded-section">
+                        <h2>
+                            Ofertas no aplicables
+                        </h2>
+
+                        <div class="excluded-list">
+                            {% for result in comparison.excluded %}
+                                <article class="excluded-card">
+                                    <h3>
+                                        {{ result.offer.supplier.name }}
+                                    </h3>
+
+                                    <p>
+                                        {{ result.reason }}
+                                    </p>
+                                </article>
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

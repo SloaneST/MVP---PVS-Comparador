@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Inicio | PVS Comparador
+{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <div class="container">
+            <p class="eyebrow">
+                Gestión de abastecimiento
+            </p>
+
+            <h1>
+                Compará proveedores y encontrá el menor costo real
+            </h1>
+
+            <p class="hero-description">
+                PVS Comparador permite registrar productos, proveedores
+                y listas de precios para determinar cuál es la alternativa
+                de compra más económica, incluyendo los costos de envío.
+            </p>
+
+            <p class="business-indicator">
+                Comercio actual:
+                <strong>{{ business.name }}</strong>
+            </p>
+
+            <div class="hero-actions">
+                <a
+                    class="button button-primary"
+                    href="{% url 'catalog:compare' %}"
+                >
+                    Comparar proveedores
+                </a>
+
+                <a
+                    class="button button-secondary"
+                    href="{% url 'admin:index' %}"
+                >
+                    Administrar datos
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="summary-section">
+        <div class="container">
+            <div class="section-heading">
+                <p class="eyebrow">
+                    Estado del sistema
+                </p>
+
+                <h2>
+                    Datos registrados
+                </h2>
+            </div>
+
+            <div class="summary-grid">
+                <article class="summary-card">
+                    <span class="summary-number">
+                        {{ business_count }}
+                    </span>
+
+                    <span class="summary-label">
+                        Comercios
+                    </span>
+                </article>
+
+                <article class="summary-card">
+                    <span class="summary-number">
+                        {{ supplier_count }}
+                    </span>
+
+                    <span class="summary-label">
+                        Proveedores
+                    </span>
+                </article>
+
+                <article class="summary-card">
+                    <span class="summary-number">
+                        {{ product_count }}
+                    </span>
+
+                    <span class="summary-label">
+                        Productos
+                    </span>
+                </article>
+
+                <article class="summary-card">
+                    <span class="summary-number">
+                        {{ offer_count }}
+                    </span>
+
+                    <span class="summary-label">
+                        Ofertas
+                    </span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="process-section">
+        <div class="container">
+            <div class="section-heading">
+                <p class="eyebrow">
+                    Funcionamiento
+                </p>
+
+                <h2>
+                    Cómo se realizará la comparación
+                </h2>
+            </div>
+
+            <div class="process-grid">
+                <article class="process-card">
+                    <span class="step-number">
+                        1
+                    </span>
+
+                    <h3>
+                        Seleccionar producto
+                    </h3>
+
+                    <p>
+                        El usuario buscará el producto que desea comprar.
+                    </p>
+                </article>
+
+                <article class="process-card">
+                    <span class="step-number">
+                        2
+                    </span>
+
+                    <h3>
+                        Indicar cantidad
+                    </h3>
+
+                    <p>
+                        El sistema calculará el precio y el peso total.
+                    </p>
+                </article>
+
+                <article class="process-card">
+                    <span class="step-number">
+                        3
+                    </span>
+
+                    <h3>
+                        Comparar proveedores
+                    </h3>
+
+                    <p>
+                        Las ofertas se ordenarán según su costo efectivo.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+{% endblock %}

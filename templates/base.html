@@ -1,0 +1,113 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            PVS Comparador
+        {% endblock %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/styles.css' %}"
+    >
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container navigation">
+            <a
+                class="brand"
+                href="{% url 'catalog:home' %}"
+            >
+                PVS Comparador
+            </a>
+
+            <nav class="navigation-links">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'catalog:home' %}">
+                        Inicio
+                    </a>
+
+                    <a href="{% url 'catalog:supplier_list' %}">
+                        Proveedores
+                    </a>
+
+                    <a href="{% url 'catalog:product_list' %}">
+                        Productos
+                    </a>
+
+                    <a href="{% url 'catalog:offer_list' %}">
+                        Ofertas
+                    </a>
+
+                    <a href="{% url 'catalog:compare' %}">
+                        Comparar
+                    </a>
+
+                    {% if user.is_staff %}
+                        <a href="{% url 'admin:index' %}">
+                            Administración
+                        </a>
+                    {% endif %}
+
+                    <span class="current-user">
+                        {{ user.username }}
+                    </span>
+
+                    <form
+                        method="post"
+                        action="{% url 'logout' %}"
+                        class="logout-form"
+                    >
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="navigation-button"
+                        >
+                            Cerrar sesión
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">
+                        Iniciar sesión
+                    </a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="container app-messages">
+        {% for message in messages %}
+            <div class="app-message app-message-{{ message.tags|default:'info' }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                PVS Comparador — Sistema de comparación de proveedores
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Productos | PVS Comparador
+{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div class="container page-header-row">
+            <div>
+                <p class="eyebrow">
+                    Catálogo
+                </p>
+
+                <h1>
+                    Productos
+                </h1>
+
+                <p>
+                    Gestioná los productos que {{ business.name }}
+                    utiliza para comparar precios entre proveedores.
+                </p>
+            </div>
+
+            <a
+                class="button button-primary"
+                href="{% url 'catalog:product_create' %}"
+            >
+                Nuevo producto
+            </a>
+        </div>
+    </section>
+
+    <section class="management-section">
+        <div class="container">
+            {% if products %}
+                <div class="table-container">
+                    <table class="management-table product-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Código de barras</th>
+                                <th>Categoría</th>
+                                <th>Peso de envío</th>
+                                <th>Ofertas</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for product in products %}
+                                <tr>
+                                    <td>
+                                        <strong class="product-name">
+                                            {{ product.name }}
+                                        </strong>
+
+                                        <span class="product-meta">
+                                            {% if product.brand %}
+                                                {{ product.brand }}
+                                            {% else %}
+                                                Sin marca
+                                            {% endif %}
+
+                                            {% if product.presentation %}
+                                                — {{ product.presentation }}
+                                            {% endif %}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        {% if product.barcode %}
+                                            {{ product.barcode }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if product.category %}
+                                            {{ product.category }}
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {{ product.shipping_weight_kg|floatformat:3 }}
+                                        kg
+                                    </td>
+
+                                    <td>
+                                        {{ product.offer_count }}
+                                    </td>
+
+                                    <td>
+                                        {% if product.is_active %}
+                                            <span class="status-badge status-active">
+                                                Activo
+                                            </span>
+                                        {% else %}
+                                            <span class="status-badge status-inactive">
+                                                Inactivo
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        <div class="table-actions">
+                                            <a
+                                                class="action-control action-control-edit"
+                                                href="{% url 'catalog:product_update' product.pk %}"
+                                            >
+                                                Editar
+                                            </a>
+
+                                            <form
+                                                method="post"
+                                                action="{% url 'catalog:product_toggle_active' product.pk %}"
+                                                class="inline-form"
+                                            >
+                                                {% csrf_token %}
+
+                                                <button
+                                                    type="submit"
+                                                    class="action-control action-control-status"
+                                                >
+                                                    {% if product.is_active %}
+                                                        Desactivar
+                                                    {% else %}
+                                                        Activar
+                                                    {% endif %}
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h2>
+                        Todavía no hay productos
+                    </h2>
+
+                    <p>
+                        Registrá el primer producto para luego cargar
+                        sus precios y compararlo entre proveedores.
+                    </p>
+
+                    <a
+                        class="button button-primary"
+                        href="{% url 'catalog:product_create' %}"
+                    >
+                        Registrar producto
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ page_title }} | PVS Comparador
+{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div class="container">
+            <p class="eyebrow">
+                Proveedores
+            </p>
+
+            <h1>
+                {{ page_title }}
+            </h1>
+
+            <p>
+                Registrá la información de contacto, las condiciones
+                comerciales y los costos de envío del proveedor.
+            </p>
+        </div>
+    </section>
+
+    <section class="management-section">
+        <div class="container form-page-container">
+            <form
+                method="post"
+                class="management-form"
+                novalidate
+            >
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-message form-message-error">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- ==========================================
+                     INFORMACIÓN GENERAL
+                     ========================================== -->
+
+                <div class="form-section-heading form-section-heading-first">
+                    <h2>
+                        Información general
+                    </h2>
+
+                    <p>
+                        Datos principales utilizados para identificar
+                        al proveedor dentro del sistema.
+                    </p>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <label for="{{ form.name.id_for_label }}">
+                        Nombre del proveedor
+                    </label>
+
+                    {{ form.name }}
+
+                    <p class="field-help">
+                        Nombre comercial con el que identificarás al proveedor.
+                    </p>
+
+                    {% for error in form.name.errors %}
+                        <p class="field-error">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+                </div>
+
+                <!-- ==========================================
+                     INFORMACIÓN DE CONTACTO
+                     ========================================== -->
+
+                <div class="form-section-heading">
+                    <h2>
+                        Información de contacto
+                    </h2>
+
+                    <p>
+                        Estos datos aparecerán en la ficha individual
+                        del proveedor.
+                    </p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="{{ form.contact_name.id_for_label }}">
+                            Persona de contacto
+                        </label>
+
+                        {{ form.contact_name }}
+
+                        <p class="field-help">
+                            Nombre de la persona responsable de ventas
+                            o atención comercial.
+                        </p>
+
+                        {% for error in form.contact_name.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.phone.id_for_label }}">
+                            Teléfono
+                        </label>
+
+                        {{ form.phone }}
+
+                        <p class="field-help">
+                            Número telefónico o de WhatsApp del proveedor.
+                        </p>
+
+                        {% for error in form.phone.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">
+                            Correo electrónico
+                        </label>
+
+                        {{ form.email }}
+
+                        {% for error in form.email.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.website.id_for_label }}">
+                            Sitio web
+                        </label>
+
+                        {{ form.website }}
+
+                        <p class="field-help">
+                            Debe comenzar con
+                            <strong>https://</strong>
+                            o
+                            <strong>http://</strong>.
+                        </p>
+
+                        {% for error in form.website.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="{{ form.address.id_for_label }}">
+                            Dirección o zona de distribución
+                        </label>
+
+                        {{ form.address }}
+
+                        <p class="field-help">
+                            Podés indicar una dirección exacta o solamente
+                            la zona donde realiza entregas.
+                        </p>
+
+                        {% for error in form.address.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="{{ form.notes.id_for_label }}">
+                            Notas
+                        </label>
+
+                        {{ form.notes }}
+
+                        <p class="field-help">
+                            Horarios de atención, formas de pago,
+                            días de reparto u otras observaciones.
+                        </p>
+
+                        {% for error in form.notes.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     CONDICIONES COMERCIALES
+                     ========================================== -->
+
+                <div class="form-section-heading">
+                    <h2>
+                        Condiciones comerciales
+                    </h2>
+
+                    <p>
+                        Costos de transporte, compra mínima y condiciones
+                        para obtener envío gratuito.
+                    </p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="{{ form.fixed_shipping_cost.id_for_label }}">
+                            Costo fijo de envío
+                        </label>
+
+                        {{ form.fixed_shipping_cost }}
+
+                        <p class="field-help">
+                            Importe fijo cobrado por cada pedido,
+                            independientemente de su peso.
+                        </p>
+
+                        {% for error in form.fixed_shipping_cost.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.shipping_cost_per_kg.id_for_label }}">
+                            Costo de envío por kilogramo
+                        </label>
+
+                        {{ form.shipping_cost_per_kg }}
+
+                        <p class="field-help">
+                            Importe adicional por cada kilogramo transportado.
+                        </p>
+
+                        {% for error in form.shipping_cost_per_kg.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.minimum_purchase.id_for_label }}">
+                            Compra mínima
+                        </label>
+
+                        {{ form.minimum_purchase }}
+
+                        <p class="field-help">
+                            Subtotal mínimo exigido por el proveedor
+                            para aceptar el pedido.
+                        </p>
+
+                        {% for error in form.minimum_purchase.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.free_shipping_from.id_for_label }}">
+                            Envío gratuito desde
+                        </label>
+
+                        {{ form.free_shipping_from }}
+
+                        <p class="field-help">
+                            Dejalo vacío cuando el proveedor no ofrezca
+                            envío gratuito.
+                        </p>
+
+                        {% for error in form.free_shipping_from.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     ESTADO DEL PROVEEDOR
+                     ========================================== -->
+
+                <div class="form-section-heading">
+                    <h2>
+                        Estado
+                    </h2>
+
+                    <p>
+                        Los proveedores inactivos se conservan en el sistema,
+                        pero no participan de las comparaciones.
+                    </p>
+                </div>
+
+                <label class="checkbox-field">
+                    {{ form.is_active }}
+
+                    <span>
+                        Proveedor activo
+                    </span>
+                </label>
+
+                {% for error in form.is_active.errors %}
+                    <p class="field-error">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+
+                <!-- ==========================================
+                     ACCIONES DEL FORMULARIO
+                     ========================================== -->
+
+                <div class="form-actions">
+                    <button
+                        type="submit"
+                        class="button button-primary"
+                    >
+                        {{ submit_label }}
+                    </button>
+
+                    <a
+                        class="button button-outline"
+                        href="{% url 'catalog:supplier_list' %}"
+                    >
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}

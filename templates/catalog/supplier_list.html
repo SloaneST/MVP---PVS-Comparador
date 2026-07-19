@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Proveedores | PVS Comparador
+{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div class="container page-header-row">
+            <div>
+                <p class="eyebrow">
+                    Abastecimiento
+                </p>
+
+                <h1>
+                    Proveedores
+                </h1>
+
+                <p>
+                    Gestioná las condiciones comerciales y de envío
+                    de los proveedores de {{ business.name }}.
+                </p>
+            </div>
+
+            <a
+                class="button button-primary"
+                href="{% url 'catalog:supplier_create' %}"
+            >
+                Nuevo proveedor
+            </a>
+        </div>
+    </section>
+
+    <section class="management-section">
+        <div class="container">
+            {% if suppliers %}
+                <div class="table-container">
+                    <table class="management-table supplier-table">
+                        <colgroup>
+                            <col class="supplier-column-name">
+                            <col class="supplier-column-cost">
+                            <col class="supplier-column-shipping">
+                            <col class="supplier-column-minimum">
+                            <col class="supplier-column-free">
+                            <col class="supplier-column-status">
+                            <col class="supplier-column-actions">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>Proveedor</th>
+                                <th>Costo fijo</th>
+                                <th>Envío por kg</th>
+                                <th>Compra mínima</th>
+                                <th>Envío gratis desde</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for supplier in suppliers %}
+                                <tr>
+                                    <td>
+                                        <a
+                                            class="supplier-name-link"
+                                            href="{% url 'catalog:supplier_detail' supplier.pk %}"
+                                        >
+                                            {{ supplier.name }}
+                                        </a>
+
+                                        <a
+                                            class="supplier-detail-link"
+                                            href="{% url 'catalog:supplier_detail' supplier.pk %}"
+                                        >
+                                            Ver ficha
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        ${{ supplier.fixed_shipping_cost|floatformat:2 }}
+                                    </td>
+
+                                    <td>
+                                        ${{ supplier.shipping_cost_per_kg|floatformat:2 }}
+                                    </td>
+
+                                    <td>
+                                        ${{ supplier.minimum_purchase|floatformat:2 }}
+                                    </td>
+
+                                    <td>
+                                        {% if supplier.free_shipping_from == None %}
+                                            —
+                                        {% else %}
+                                            ${{ supplier.free_shipping_from|floatformat:2 }}
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if supplier.is_active %}
+                                            <span class="status-badge status-active">
+                                                Activo
+                                            </span>
+                                        {% else %}
+                                            <span class="status-badge status-inactive">
+                                                Inactivo
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        <div class="table-actions supplier-actions">
+                                            <a
+                                                class="action-control action-control-edit"
+                                                href="{% url 'catalog:supplier_update' supplier.pk %}"
+                                            >
+                                                Editar
+                                            </a>
+
+                                            <form
+                                                method="post"
+                                                action="{% url 'catalog:supplier_toggle_active' supplier.pk %}"
+                                                class="inline-form"
+                                            >
+                                                {% csrf_token %}
+
+                                                <button
+                                                    type="submit"
+                                                    class="action-control action-control-status"
+                                                >
+                                                    {% if supplier.is_active %}
+                                                        Desactivar
+                                                    {% else %}
+                                                        Activar
+                                                    {% endif %}
+                                                </button>
+                                            </form>
+
+                                            <a
+                                                class="action-control action-control-danger"
+                                                href="{% url 'catalog:supplier_delete' supplier.pk %}"
+                                            >
+                                                Eliminar
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h2>
+                        Todavía no hay proveedores
+                    </h2>
+
+                    <p>
+                        Registrá el primer proveedor para comenzar
+                        a cargar ofertas y comparar precios.
+                    </p>
+
+                    <a
+                        class="button button-primary"
+                        href="{% url 'catalog:supplier_create' %}"
+                    >
+                        Registrar proveedor
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

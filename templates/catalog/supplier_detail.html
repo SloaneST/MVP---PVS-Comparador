@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ supplier.name }} | PVS Comparador
+{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div class="container page-header-row">
+            <div>
+                <p class="eyebrow">
+                    Proveedor
+                </p>
+
+                <h1>
+                    {{ supplier.name }}
+                </h1>
+
+                <p>
+                    Información comercial, datos de contacto
+                    y ofertas registradas.
+                </p>
+            </div>
+
+            <div class="page-header-actions">
+                <a
+                    class="button button-primary"
+                    href="{% url 'catalog:supplier_update' supplier.pk %}"
+                >
+                    Editar proveedor
+                </a>
+
+                <a
+                    class="button button-danger"
+                    href="{% url 'catalog:supplier_delete' supplier.pk %}"
+                >
+                    Eliminar proveedor
+                </a>
+
+                <a
+                    class="button button-secondary"
+                    href="{% url 'catalog:supplier_list' %}"
+                >
+                    Volver
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="management-section">
+        <div class="container">
+            <div class="supplier-detail-grid">
+                <article class="detail-card">
+                    <div class="detail-card-heading">
+                        <h2>
+                            Datos de contacto
+                        </h2>
+
+                        {% if supplier.is_active %}
+                            <span class="status-badge status-active">
+                                Activo
+                            </span>
+                        {% else %}
+                            <span class="status-badge status-inactive">
+                                Inactivo
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <dl class="detail-list">
+                        <div class="detail-item">
+                            <dt>Persona de contacto</dt>
+                            <dd>
+                                {{ supplier.contact_name|default:"No informado" }}
+                            </dd>
+                        </div>
+
+                        <div class="detail-item">
+                            <dt>Teléfono</dt>
+                            <dd>
+                                {% if supplier.phone %}
+                                    <a href="tel:{{ supplier.phone }}">
+                                        {{ supplier.phone }}
+                                    </a>
+                                {% else %}
+                                    No informado
+                                {% endif %}
+                            </dd>
+                        </div>
+
+                        <div class="detail-item">
+                            <dt>Correo electrónico</dt>
+                            <dd>
+                                {% if supplier.email %}
+                                    <a href="mailto:{{ supplier.email }}">
+                                        {{ supplier.email }}
+                                    </a>
+                                {% else %}
+                                    No informado
+                                {% endif %}
+                            </dd>
+                        </div>
+
+                        <div class="detail-item">
+                            <dt>Dirección o zona</dt>
+                            <dd>
+                                {{ supplier.address|default:"No informado" }}
+                            </dd>
+                        </div>
+
+                        <div class="detail-item">
+                            <dt>Sitio web</dt>
+                            <dd>
+                                {% if supplier.website %}
+                                    <a
+                                        href="{{ supplier.website }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Visitar sitio
+                                    </a>
+                                {% else %}
+                                    No informado
+                                {% endif %}
+                            </dd>
+                        </div>
+                    </dl>
+                </article>
+
+                <article class="detail-card">
+                    <h2>
+                        Condiciones comerciales
+                    </h2>
+
+                    <dl class="detail-list">
+                        <div class="detail-item">
+                            <dt>Costo fijo de envío</dt>
+                            <dd>
+                                ${{ supplier.fixed_shipping_cost|floatformat:2 }}
+                            </dd>
+                        </div>
+
+                        <div class="detail-item">
+                            <dt>Costo por kilogramo</dt>
+                            <dd>
+                                ${{ supplier.shipping_cost_per_kg|floatformat:2 }}
+                            </dd>
+                        </div>
+
+                        <div class="detail-item">
+                            <dt>Compra mínima</dt>
+                            <dd>
+                                ${{ supplier.minimum_purchase|floatformat:2 }}
+                            </dd>
+                        </div>
+
+                        <div class="detail-item">
+                            <dt>Envío gratuito desde</dt>
+                            <dd>
+                                {% if supplier.free_shipping_from == None %}
+                                    No ofrece
+                                {% else %}
+                                    ${{ supplier.free_shipping_from|floatformat:2 }}
+                                {% endif %}
+                            </dd>
+                        </div>
+                    </dl>
+                </article>
+            </div>
+
+            {% if supplier.notes %}
+                <article class="detail-card supplier-notes-card">
+                    <h2>
+                        Notas
+                    </h2>
+
+                    <p>
+                        {{ supplier.notes|linebreaksbr }}
+                    </p>
+                </article>
+            {% endif %}
+
+            <section class="supplier-offers-section">
+                <div class="section-title-row">
+                    <div>
+                        <p class="eyebrow">
+                            Catálogo
+                        </p>
+
+                        <h2>
+                            Ofertas del proveedor
+                        </h2>
+
+
+
+                        <p>
+                            {{ offer_count }} oferta(s) registrada(s).
+                        </p>
+                    </div>
+
+                    <a
+                        class="button button-primary"
+                        href="{% url 'catalog:offer_create' %}?supplier={{ supplier.pk }}"
+                    >
+                        Nueva oferta
+                    </a>
+                </div>
+
+                {% if offers %}
+                    <div class="table-container">
+                        <table class="management-table supplier-offers-table">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Precio unitario</th>
+                                    <th>Cantidad mínima</th>
+                                    <th>Disponibilidad</th>
+                                    <th>Última actualización</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for offer in offers %}
+                                    <tr>
+                                        <td>
+                                            <strong class="product-name">
+                                                {{ offer.product.name }}
+                                            </strong>
+
+                                            <span class="product-meta">
+                                                {% if offer.product.brand %}
+                                                    {{ offer.product.brand }}
+                                                {% else %}
+                                                    Sin marca
+                                                {% endif %}
+
+                                                {% if offer.product.presentation %}
+                                                    — {{ offer.product.presentation }}
+                                                {% endif %}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            ${{ offer.unit_price|floatformat:2 }}
+                                        </td>
+
+                                        <td>
+                                            {{ offer.minimum_quantity }}
+                                        </td>
+
+                                        <td>
+                                            {% if offer.available %}
+                                                <span class="status-badge status-active">
+                                                    Disponible
+                                                </span>
+                                            {% else %}
+                                                <span class="status-badge status-inactive">
+                                                    No disponible
+                                                </span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            {{ offer.updated_at|date:"d/m/Y H:i" }}
+                                        </td>
+
+                                        <td>
+                                            <a
+                                                class="action-control action-control-edit"
+                                                href="{% url 'catalog:offer_update' offer.pk %}"
+                                            >
+                                                Editar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <h3>
+                            Este proveedor todavía no tiene ofertas
+                        </h3>
+
+                        <p>
+                            Registrá su primer precio para comenzar
+                            a compararlo con otros proveedores.
+                        </p>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+    </section>
+{% endblock %}

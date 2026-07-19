@@ -1,0 +1,37 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Base de datos local
+db.sqlite3
+db.sqlite3-journal
+
+# Variables de entorno
+.env
+.env.*
+
+# Archivos de Visual Studio Code
+.vscode/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de registros
+*.log
+
+# Archivos generados durante pruebas
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Archivos estáticos recopilados
+staticfiles/
+
+# Archivos subidos por usuarios
+media/

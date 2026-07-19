@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ page_title }} | PVS Comparador
+{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div class="container">
+            <p class="eyebrow">
+                Catálogo
+            </p>
+
+            <h1>
+                {{ page_title }}
+            </h1>
+
+            <p>
+                El producto se utilizará como referencia común para
+                comparar las ofertas cargadas por distintos proveedores.
+            </p>
+        </div>
+    </section>
+
+    <section class="management-section">
+        <div class="container form-page-container">
+            <form
+                method="post"
+                class="management-form"
+                novalidate
+            >
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-message form-message-error">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="{{ form.name.id_for_label }}">
+                            Nombre
+                        </label>
+
+                        {{ form.name }}
+
+                        {% for error in form.name.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.brand.id_for_label }}">
+                            Marca
+                        </label>
+
+                        {{ form.brand }}
+
+                        {% for error in form.brand.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.barcode.id_for_label }}">
+                            Código de barras
+                        </label>
+
+                        {{ form.barcode }}
+
+                        <p class="field-help">
+                            Es el identificador más confiable para reconocer
+                            el mismo producto entre varios proveedores.
+                        </p>
+
+                        {% for error in form.barcode.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.category.id_for_label }}">
+                            Categoría
+                        </label>
+
+                        {{ form.category }}
+
+                        {% for error in form.category.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.presentation.id_for_label }}">
+                            Presentación
+                        </label>
+
+                        {{ form.presentation }}
+
+                        <p class="field-help">
+                            Ejemplo: botella de 1 litro o paquete de 500 gramos.
+                        </p>
+
+                        {% for error in form.presentation.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.shipping_weight_kg.id_for_label }}">
+                            Peso para envío en kg
+                        </label>
+
+                        {{ form.shipping_weight_kg }}
+
+                        <p class="field-help">
+                            Incluí el peso aproximado del producto y su envase.
+                        </p>
+
+                        {% for error in form.shipping_weight_kg.errors %}
+                            <p class="field-error">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <label class="checkbox-field">
+                    {{ form.is_active }}
+
+                    <span>
+                        Producto activo
+                    </span>
+                </label>
+
+                {% for error in form.is_active.errors %}
+                    <p class="field-error">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+
+                <div class="form-actions">
+                    <button
+                        type="submit"
+                        class="button button-primary"
+                    >
+                        {{ submit_label }}
+                    </button>
+
+                    <a
+                        class="button button-outline"
+                        href="{% url 'catalog:product_list' %}"
+                    >
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+{% endblock %}

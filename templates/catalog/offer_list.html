@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Ofertas | PVS Comparador
+{% endblock %}
+
+{% block content %}
+    <section class="page-header">
+        <div class="container page-header-row">
+            <div>
+                <p class="eyebrow">
+                    Precios
+                </p>
+
+                <h1>
+                    Ofertas
+                </h1>
+
+                <p>
+                    Gestioná los precios ofrecidos por los proveedores
+                    de {{ business.name }}.
+                </p>
+            </div>
+
+            <a
+                class="button button-primary"
+                href="{% url 'catalog:offer_create' %}"
+            >
+                Nueva oferta
+            </a>
+        </div>
+    </section>
+
+    <section class="management-section">
+        <div class="container">
+            {% if offers %}
+                <div class="table-container">
+                    <table class="management-table offer-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Proveedor</th>
+                                <th>Precio unitario</th>
+                                <th>Cantidad mínima</th>
+                                <th>Disponibilidad</th>
+                                <th>Última actualización</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for offer in offers %}
+                                <tr>
+                                    <td>
+                                        <strong class="product-name">
+                                            {{ offer.product.name }}
+                                        </strong>
+
+                                        <span class="product-meta">
+                                            {% if offer.product.brand %}
+                                                {{ offer.product.brand }}
+                                            {% else %}
+                                                Sin marca
+                                            {% endif %}
+
+                                            {% if offer.product.presentation %}
+                                                — {{ offer.product.presentation }}
+                                            {% endif %}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            {{ offer.supplier.name }}
+                                        </strong>
+
+                                        {% if not offer.supplier.is_active %}
+                                            <span class="secondary-status">
+                                                Proveedor inactivo
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        ${{ offer.unit_price|floatformat:2 }}
+                                    </td>
+
+                                    <td>
+                                        {{ offer.minimum_quantity }}
+                                    </td>
+
+                                    <td>
+                                        {% if offer.available %}
+                                            <span class="status-badge status-active">
+                                                Disponible
+                                            </span>
+                                        {% else %}
+                                            <span class="status-badge status-inactive">
+                                                No disponible
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {{ offer.updated_at|date:"d/m/Y H:i" }}
+                                    </td>
+
+                                    <td>
+                                        <div class="table-actions">
+                                            <a
+                                                class="action-control action-control-edit"
+                                                href="{% url 'catalog:offer_update' offer.pk %}"
+                                            >
+                                                Editar
+                                            </a>
+
+                                            <form
+                                                method="post"
+                                                action="{% url 'catalog:offer_toggle_available' offer.pk %}"
+                                                class="inline-form"
+                                            >
+                                                {% csrf_token %}
+
+                                                <button
+                                                    type="submit"
+                                                    class="action-control action-control-status"
+                                                >
+                                                    {% if offer.available %}
+                                                        Ocultar
+                                                    {% else %}
+                                                        Habilitar
+                                                    {% endif %}
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <h2>
+                        Todavía no hay ofertas
+                    </h2>
+
+                    <p>
+                        Registrá el precio de un producto ofrecido
+                        por alguno de tus proveedores.
+                    </p>
+
+                    <a
+                        class="button button-primary"
+                        href="{% url 'catalog:offer_create' %}"
+                    >
+                        Registrar oferta
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}
